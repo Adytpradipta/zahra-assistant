@@ -1,0 +1,18 @@
+# Kredensial & konfigurasi lokal
+.env
+.env.local
+
+# Data lokal pengguna (ingatan, log)
+data/
+*.log
+
+# Dependensi & hasil build
+node_modules/
+dist/
+build/
+
+# Sistem operasi & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

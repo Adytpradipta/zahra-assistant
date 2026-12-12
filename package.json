@@ -1,0 +1,13 @@
+{
+  "description": "Aplikasi asisten pribadi adyt: chat, ingatan, tugas terjadwal, dan pengingat. Dibangun dari nol.",
+  "license": "MIT",
+  "name": "zahra-assistant",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node src/demo.js",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "0.2.0"
+}

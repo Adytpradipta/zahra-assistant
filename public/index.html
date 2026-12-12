@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zahra Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="avatar" aria-hidden="true">Z</div>
+      <div>
+        <h1>Zahra Assistant</h1>
+        <p>Asisten pribadi adyt — versi scaffold, balasan masih simulasi lokal</p>
+      </div>
+    </header>
+
+    <section id="chat" class="chat" aria-live="polite"></section>
+
+    <form id="chat-form" class="chat-form">
+      <input
+        id="chat-input"
+        type="text"
+        placeholder="Tulis pesan… contoh: ingatkan saya posting jam 19.00"
+        autocomplete="off"
+      />
+      <button type="submit">Kirim</button>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
