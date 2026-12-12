@@ -10,10 +10,11 @@
 - [x] Endpoint `POST /api/chat` meneruskan pesan ke `Assistant.reply()` (+ `GET /api/state`, `GET /api/health`)
 - [x] Ingatan, pengingat & jadwal persisten ke `data/state.json`, dengan tes `npm test`
 
-## Fase 2 — Otak AI
-- [ ] Koneksi ke model AI lewat API (kunci di `.env`, tidak pernah di repo)
-- [ ] Konteks ingatan disisipkan ke prompt
-- [ ] Riwayat percakapan per sesi
+## Fase 2 — Otak AI ✅ (kode siap, tinggal isi kunci)
+- [x] Koneksi ke model AI lewat API kompatibel OpenAI (`src/ai.js`; kunci di `.env`, tidak pernah di repo)
+- [x] Konteks ingatan + jadwal disisipkan ke prompt
+- [x] Riwayat percakapan persisten (20 pesan terakhir di `data/state.json`)
+- [x] Fallback lokal bila kunci kosong/model gagal; perintah lokal tidak memanggil model
 
 ## Fase 3 — Penjadwal & pengingat sungguhan
 - [ ] Timer/cron menjalankan tugas pada jamnya (zona waktu Asia/Jakarta)

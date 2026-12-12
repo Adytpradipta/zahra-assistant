@@ -13,10 +13,10 @@ Satu asisten pribadi yang:
 
 ## Status saat ini
 
-Versi 0.2.0 — backend lokal sudah jalan:
+Versi 0.3.0 — backend lokal + otak AI siap pakai:
 
-- Antarmuka chat web di `public/`, terhubung ke backend lewat `POST /api/chat` (fallback simulasi lokal bila backend mati). Balasan masih berbasis kata kunci, belum terhubung ke model AI mana pun.
-- Modul inti di `src/` berupa kerangka: `memory.js` (ingatan), `scheduler.js` (tugas terjadwal), `reminders.js` (pengingat), `assistant.js` (logika balasan).
+- Antarmuka chat web di `public/`, terhubung ke backend lewat `POST /api/chat` (fallback simulasi lokal bila backend mati). Obrolan bebas diteruskan ke model AI bila `AI_API_KEY` + `AI_MODEL` diisi di `.env` (format kompatibel OpenAI, `AI_BASE_URL` bisa diganti penyedia lain); tanpa kunci, balasan jatuh ke mode kata kunci lokal.
+- Modul inti di `src/` berupa kerangka: `memory.js` (ingatan), `scheduler.js` (tugas terjadwal), `reminders.js` (pengingat), `assistant.js` (logika balasan), `ai.js` (klien model AI).
 - Backend Node.js murni tanpa dependensi (`src/server.js`): `GET /api/health`, `GET /api/state`, `POST /api/chat`.
 - Ingatan, pengingat, dan jadwal persisten ke `data/state.json` (tidak ikut ter-commit). Coba: `Ingat bahwa ...`, `Ingatkan saya ...`, tanya `jadwal` / `ingatan`.
 - Tes otomatis: `npm test`.
@@ -67,7 +67,7 @@ Salin `.env.example` menjadi `.env` lalu isi sesuai kebutuhan:
 cp .env.example .env
 ```
 
-File `.env` tidak boleh ikut ter-commit (sudah masuk `.gitignore`) karena nanti akan berisi kunci API. **Jangan pernah menulis kredensial asli di repo.**
+File `.env` tidak boleh ikut ter-commit (sudah masuk `.gitignore`) karena berisi kunci API. **Jangan pernah menulis kredensial asli di repo.** Isi `AI_API_KEY` dan `AI_MODEL` di `.env` untuk mengaktifkan otak AI; cek statusnya di `GET /api/health` (kolom `ai`).
 
 ## Rencana berikutnya
 
